@@ -3,14 +3,20 @@ properties:
   resources:
     - resource: Microsoft.WinGet.DSC/WinGetPackage
       directives:
-        description: Install Steam
-      settings:
-        id: Valve.Steam
-        source: winget
-    - resource: Microsoft.WinGet.DSC/WinGetPackage
-      directives:
         description: Install Epic Games
       settings:
         id: EpicGames.EpicGamesLauncher
+        source: winget
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      directives:
+        description: Install Google Play Games
+      settings:
+        id: Google.PlayGames
+        source: winget
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      directives:
+        description: Install Steam
+      settings:
+        id: Valve.Steam
         source: winget
   configurationVersion: 0.2.0
