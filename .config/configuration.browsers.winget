@@ -13,4 +13,10 @@ properties:
       settings:
         id: 9NZVDKPMR9RD
         source: msstore
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      directives:
+        description: Install Helium
+      settings:
+        id: ImputNet.Helium
+        source: winget
   configurationVersion: 0.2.0
