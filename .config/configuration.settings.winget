@@ -3,20 +3,13 @@ properties:
   resources:
     - resource: Microsoft.Windows.Settings/WindowsSettings
       directives:
-        description: Enable Developer Mode
+        description: Configure Personalization Settings
         allowPrerelease: true
-        securityContext: elevated
+        securityContext: current
       settings:
-        DeveloperMode: true
-    # - resource: Microsoft.Windows.Settings/WindowsSettings
-    #   directives:
-    #     description: Configure Personalization Settings
-    #     allowPrerelease: true
-    #     securityContext: current
-    #   settings:
-    #     StartFolders:
-    #       - Settings
-    #       - Explorer
+        StartFolders:
+          - Settings
+          - Explorer
     - resource: Microsoft.Windows.Developer/Taskbar
       directives:
         description: Modify taskbar settings
