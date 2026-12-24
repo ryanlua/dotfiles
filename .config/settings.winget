@@ -101,11 +101,22 @@ resources:
       RestartExplorer: true # Use caution when setting `RestartExplorer: true` as this will force explorer to close. Required for `HideLabelsMode`.
     metadata:
       description: Modify taskbar settings
+  - type: Microsoft.Windows/Registry
+    name: HideDesktopIcons
+    properties:
+      keyPath: HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced
+      valueName: HideIcons
+      valueData:
+        DWord: 1
+      _exist: true
+    metadata:
+      description: Hide desktop icons
   - type: Microsoft.Windows.Developer/WindowsExplorer
     name: WindowsExplorer
     dependsOn:
       # yaml-language-server-disable Invalid value, must be a value like
       - WindowsDeveloperModule
+      - HideDesktopIcons
     properties:
       FileExtensions: Show # [KeepCurrentValue, Hide]
       HiddenFiles: Show # [KeepCurrentValue, Hide]
