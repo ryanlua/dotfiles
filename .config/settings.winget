@@ -96,7 +96,8 @@ resources:
     properties:
       SearchBoxMode: Hide # [KeepCurrentValue, ShowIconOnly, SearchBox, Hide]
       TaskViewButton: Hide # [KeepCurrentValue, Hide]
-      WidgetsButton: Hide # [KeepCurrentValue, Hide]
+      # https://github.com/microsoft/winget-dsc/issues/67
+      # WidgetsButton: Hide # [KeepCurrentValue, Hide]
       RestartExplorer: true # Use caution when setting `RestartExplorer: true` as this will force explorer to close. Required for `HideLabelsMode`.
     metadata:
       description: Modify taskbar settings
