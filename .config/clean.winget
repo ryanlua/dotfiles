@@ -6,10 +6,79 @@ metadata:
       identifier: dscv3
 resources:
   - type: Microsoft.WinGet/Package
+    name: Uninstall365Copilot
+    properties:
+      id: Microsoft.365Copilot
+      _exist: false
+    metadata:
+      description: Uninstall Microsoft 365 Copilot
+  - type: Microsoft.WinGet/Package
+    name: UninstallBingNews
+    properties:
+      id: MSIX\Microsoft.BingNews
+      matchOption: startsWithCaseInsensitive
+      _exist: false
+    metadata:
+      description: Uninstall News
+  - type: Microsoft.WinGet/Package
+    name: UninstallBingWeather
+    properties:
+      id: MSIX\Microsoft.BingWeather
+      matchOption: startsWithCaseInsensitive
+      _exist: false
+    metadata:
+      description: Uninstall MSN Weather
+  - type: Microsoft.WinGet/Package
     name: UninstallClipchamp
     properties:
       id: MSIX\Clipchamp.Clipchamp
       matchOption: startsWithCaseInsensitive
       _exist: false
     metadata:
-      description: Uninstall Clipchamp
+      description: Uninstall Microsoft Clipchamp
+  - type: Microsoft.WinGet/Package
+    name: UninstallOutlook
+    properties:
+      id: Microsoft.Outlook
+      _exist: false
+    metadata:
+      description: Uninstall Outlook for Windows
+  - type: Microsoft.WinGet/Package
+    name: UninstallPowerAutomateDesktop
+    properties:
+      id: MSIX\Microsoft.PowerAutomateDesktop
+      matchOption: startsWithCaseInsensitive
+      _exist: false
+    metadata:
+      description: Uninstall Power Automate
+  - type: Microsoft.WinGet/Package
+    name: UninstallMicrosoftSolitaireCollection
+    properties:
+      id: MSIX\Microsoft.MicrosoftSolitaireCollection
+      matchOption: startsWithCaseInsensitive
+      _exist: false
+    metadata:
+      description: Uninstall Solitaire & Casual Games
+  - type: Microsoft.WinGet/Package
+    name: UninstallMicrosoftStickyNotes
+    properties:
+      id: MSIX\Microsoft.MicrosoftStickyNotes
+      matchOption: startsWithCaseInsensitive
+      _exist: false
+    metadata:
+      description: Uninstall Microsoft Sticky Notes
+  - type: Microsoft.WinGet/Package
+    name: UninstallTeams
+    properties:
+      id: Microsoft.Teams
+      _exist: false
+    metadata:
+      description: Uninstall Microsoft Teams
+  - type: Microsoft.WinGet/Package
+    name: UninstallTodos
+    properties:
+      id: MSIX\Microsoft.Todos
+      matchOption: startsWithCaseInsensitive
+      _exist: false
+    metadata:
+      description: Uninstall Microsoft To Do
