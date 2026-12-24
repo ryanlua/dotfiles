@@ -44,6 +44,14 @@ resources:
     metadata:
       description: Uninstall Outlook for Windows
   - type: Microsoft.WinGet/Package
+    name: UninstallPaint
+    properties:
+      id: MSIX\Microsoft.Paint
+      matchOption: startsWithCaseInsensitive
+      _exist: false
+    metadata:
+      description: Uninstall Paint
+  - type: Microsoft.WinGet/Package
     name: UninstallPowerAutomateDesktop
     properties:
       id: MSIX\Microsoft.PowerAutomateDesktop
