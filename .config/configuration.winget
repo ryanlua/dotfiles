@@ -65,7 +65,7 @@ resources:
           AltWindowCycle: false
           AlwaysOnTop: true
           AutoHideCursor: false
-          Awake: false
+          Awake: true
           CmdNotFound: false
           CmdPal: true
           ColorPicker: false
