@@ -57,14 +57,14 @@ resources:
       useLatest: true
     metadata:
       description: Install GitHub CLI
-  - type: Microsoft.WinGet/Package
-    name: InstallVisualStudioCode
-    properties:
-      id: Microsoft.VisualStudioCode
-      source: winget
-      useLatest: true
-    metadata:
-      description: Install Visual Studio Code
+  # - type: Microsoft.WinGet/Package
+  #   name: InstallVisualStudioCode
+  #   properties:
+  #     id: Microsoft.VisualStudioCode
+  #     source: winget
+  #     useLatest: true
+  #   metadata:
+  #     description: Install Visual Studio Code
   - type: Microsoft.WinGet/Package
     name: InstallCursor
     properties:
