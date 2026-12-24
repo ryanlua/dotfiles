@@ -13,14 +13,14 @@ resources:
       useLatest: true
     metadata:
       description: Install Epic Games Launcher
-  - type: Microsoft.WinGet/Package
-    name: InstallGooglePlayGames
-    properties:
-      id: Google.PlayGames
-      source: winget
-      useLatest: true
-    metadata:
-      description: Install Google Play Games
+  # - type: Microsoft.WinGet/Package
+  #   name: InstallGooglePlayGames
+  #   properties:
+  #     id: Google.PlayGames
+  #     source: winget
+  #     useLatest: true
+  #   metadata:
+  #     description: Install Google Play Games
   - type: Microsoft.WinGet/Package
     name: InstallSteam
     properties:
