@@ -37,6 +37,14 @@ resources:
     metadata:
       description: Uninstall Microsoft Clipchamp
   - type: Microsoft.WinGet/Package
+    name: UninstallGetHelp
+    properties:
+      id: MSIX\Microsoft.GetHelp
+      matchOption: startsWithCaseInsensitive
+      _exist: false
+    metadata:
+      description: Uninstall Get Help
+  - type: Microsoft.WinGet/Package
     name: UninstallMicrosoftSolitaireCollection
     properties:
       id: MSIX\Microsoft.MicrosoftSolitaireCollection
