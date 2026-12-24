@@ -6,7 +6,7 @@ metadata:
       identifier: dscv3
 resources:
   - type: Microsoft.WinGet/Package
-    name: InstallGoogleChrome
+    name: InstallChrome
     properties:
       id: Google.Chrome
       source: winget
@@ -14,7 +14,7 @@ resources:
     metadata:
       description: Install Google Chrome
   - type: Microsoft.WinGet/Package
-    name: InstallMozillaFirefox
+    name: InstallFirefox
     properties:
       id: Mozilla.Firefox
       source: winget
