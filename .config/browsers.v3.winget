@@ -6,21 +6,21 @@ metadata:
       identifier: dscv3
 resources:
   - type: Microsoft.WinGet/Package
-    name: InstallChrome
+    name: InstallGoogleChrome
     properties:
       id: Google.Chrome
       source: winget
       useLatest: true
     metadata:
-      description: Install Chrome
+      description: Install Google Chrome
   - type: Microsoft.WinGet/Package
-    name: InstallFirefox
+    name: InstallMozillaFirefox
     properties:
       id: Mozilla.Firefox
       source: winget
       useLatest: true
     metadata:
-      description: Install Firefox
+      description: Install Mozilla Firefox
   - type: Microsoft.WinGet/Package
     name: InstallHelium
     properties:
