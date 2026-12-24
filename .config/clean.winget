@@ -45,6 +45,14 @@ resources:
     metadata:
       description: Uninstall Get Help
   - type: Microsoft.WinGet/Package
+    name: UninstallMicrosoftDefender
+    properties:
+      id: MSIX\Microsoft.6365217CE6EB4
+      matchOption: startsWithCaseInsensitive
+      _exist: false
+    metadata:
+      description: Uninstall Microsoft Defender
+  - type: Microsoft.WinGet/Package
     name: UninstallMicrosoftSolitaireCollection
     properties:
       id: MSIX\Microsoft.MicrosoftSolitaireCollection
