@@ -21,6 +21,21 @@ resources:
     metadata:
       description: Ensure Microsoft.Windows.Settings module is installed
   - type: Microsoft.DSC.Transitional/RunCommandOnSet
+    name: Microsoft.Windows.Setting.Accessibility.Module
+    properties:
+      executable: C:\Program Files\PowerShell\7\pwsh.exe
+      arguments:
+        "0": -NoProfile
+        "1": -NoLogo
+        "2": -Command
+        "3": >-
+          if (-not (Get-Module -ListAvailable -Name Microsoft.Windows.Setting.Accessibility))
+          { Install-PSResource -Name Microsoft.Windows.Setting.Accessibility -Prerelease
+          -TrustRepository -AcceptLicense }
+        treatAsArray: true
+    metadata:
+      description: Ensure Microsoft.Windows.Setting.Accessibility module is installed
+  - type: Microsoft.DSC.Transitional/RunCommandOnSet
     name: Microsoft.Windows.Developer.Module
     properties:
       executable: C:\Program Files\PowerShell\7\pwsh.exe
@@ -44,7 +59,15 @@ resources:
         - Settings
         - Explorer
     metadata:
-      description: Configure Personalization Settings
+      description: Modify personalization settings
+  - type: Microsoft.Windows.Setting.Accessibility/StickyKeys
+    name: StickyKeys
+    dependsOn:
+      - Microsoft.Windows.Setting.Accessibility.Module
+    metadata:
+      description: Modify sticky keys settings
+    properties:
+      HotkeyActive: false
   - type: Microsoft.Windows.Developer/Taskbar
     name: Taskbar
     dependsOn:
