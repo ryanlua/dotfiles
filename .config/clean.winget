@@ -82,3 +82,11 @@ resources:
       _exist: false
     metadata:
       description: Uninstall Microsoft To Do
+  - type: Microsoft.WinGet/Package
+    name: UninstallZuneMusic
+    properties:
+      id: MSIX\Microsoft.ZuneMusic
+      matchOption: startsWithCaseInsensitive
+      _exist: false
+    metadata:
+      description: Uninstall Windows Media Player
