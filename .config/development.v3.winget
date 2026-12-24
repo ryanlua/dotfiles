@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://aka.ms/dsc/schemas/v3/bundled/config/document.vscode.json
+$schema: https://aka.ms/dsc/schemas/v3/bundled/config/document.json
+metadata:
+  winget:
+    processor:
+      identifier: dscv3
+resources:
+  - type: Microsoft.DSC.Transitional/RunCommandOnSet
+    name: Microsoft.Windows.Settings.Module
+    properties:
+      executable: C:\Program Files\PowerShell\7\pwsh.exe
+      arguments:
+        "0": -NoProfile
+        "1": -NoLogo
+        "2": -Command
+        "3": >-
+          if (-not (Get-Module -ListAvailable -Name Microsoft.Windows.Settings))
+          { Install-PSResource -Name Microsoft.Windows.Settings -Prerelease
+          -TrustRepository -AcceptLicense }
+        treatAsArray: true
+    metadata:
+      description: Ensure Microsoft.Windows.Settings module is installed
+  - type: Microsoft.Windows.Settings/WindowsSettings
+    name: DeveloperMode
+    dependsOn:
+      - Microsoft.Windows.Settings.Module
+    properties:
+      DeveloperMode: true
+    metadata:
+      description: Enable Developer Mode
+      winget:
+        securityContext: elevated
+  - type: Microsoft.WinGet/Package
+    name: InstallGit
+    properties:
+      id: Git.Git
+      source: winget
+      useLatest: true
+    metadata:
+      description: Install Git
+      winget:
+        securityContext: elevated
+  - type: Microsoft.WinGet/Package
+    name: InstallGpg4win
+    properties:
+      id: GnuPG.Gpg4win
+      source: winget
+      useLatest: true
+    metadata:
+      description: Install Gpg4win
+  - type: Microsoft.WinGet/Package
+    name: InstallGitHubCLI
+    properties:
+      id: GitHub.cli
+      source: winget
+      useLatest: true
+    metadata:
+      description: Install GitHub CLI
+  - type: Microsoft.WinGet/Package
+    name: InstallVisualStudioCode
+    properties:
+      id: Microsoft.VisualStudioCode
+      source: winget
+      useLatest: true
+    metadata:
+      description: Install Visual Studio Code
+  - type: Microsoft.WinGet/Package
+    name: InstallPythonInstallManager
+    properties:
+      id: Python.PythonInstallManager
+      source: winget
+      useLatest: true
+    metadata:
+      description: Install Python Install Manager
+  - type: Microsoft.WinGet/Package
+    name: InstallNVMForWindows
+    properties:
+      id: CoreyButler.NVMforWindows
+      source: winget
+      useLatest: true
+    metadata:
+      description: Install NVM for Windows
+      winget:
+        securityContext: elevated
