@@ -5,10 +5,21 @@ metadata:
     processor:
       identifier: dscv3
 resources:
+  - type: Microsoft.WinGet/Package
+    name: InstallPowerShell
+    properties:
+      id: Microsoft.PowerShell
+      source: winget
+      useLatest: true
+    metadata:
+      description: Install PowerShell
   - type: Microsoft.DSC.Transitional/RunCommandOnSet
     name: WindowsSettingsModule
+    dependsOn:
+      # yaml-language-server-disable Invalid value, must be a value like
+      - InstallPowerShell
     properties:
-      executable: C:\Program Files\PowerShell\7\pwsh.exe
+      executable: pwsh
       arguments:
         "0": -NoProfile
         "1": -NoLogo
@@ -22,8 +33,11 @@ resources:
       description: Ensure Microsoft.Windows.Settings module is installed
   - type: Microsoft.DSC.Transitional/RunCommandOnSet
     name: WindowsSettingAccessibilityModule
+    dependsOn:
+      # yaml-language-server-disable Invalid value, must be a value like
+      - InstallPowerShell
     properties:
-      executable: C:\Program Files\PowerShell\7\pwsh.exe
+      executable: pwsh
       arguments:
         "0": -NoProfile
         "1": -NoLogo
@@ -37,8 +51,11 @@ resources:
       description: Ensure Microsoft.Windows.Setting.Accessibility module is installed
   - type: Microsoft.DSC.Transitional/RunCommandOnSet
     name: WindowsDeveloperModule
+    dependsOn:
+      # yaml-language-server-disable Invalid value, must be a value like
+      - InstallPowerShell
     properties:
-      executable: C:\Program Files\PowerShell\7\pwsh.exe
+      executable: pwsh
       arguments:
         "0": -NoProfile
         "1": -NoLogo
