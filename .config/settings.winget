@@ -61,6 +61,7 @@ resources:
         - Explorer
     metadata:
       description: Modify personalization settings
+  # yaml-language-server-disable Invalid type name
   - type: Microsoft.Windows.Setting.Accessibility/StickyKeys
     name: StickyKeys
     dependsOn:
