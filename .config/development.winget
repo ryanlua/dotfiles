@@ -52,6 +52,46 @@ resources:
       description: Install Git
       winget:
         securityContext: elevated
+  - type: Microsoft.DSC.Transitional/RunCommandOnSet
+    name: GitDscModule
+    dependsOn:
+      # yaml-language-server-disable Invalid value, must be a value like
+      - InstallPowerShell
+      # yaml-language-server-disable Invalid value, must be a value like
+      - InstallGit
+    properties:
+      executable: pwsh
+      arguments:
+        "0": -NoProfile
+        "1": -NoLogo
+        "2": -Command
+        "3": >-
+          if (-not (Get-Module -ListAvailable -Name GitDsc))
+          { Install-PSResource -Name GitDsc -Prerelease
+          -TrustRepository -AcceptLicense }
+        treatAsArray: true
+    metadata:
+      description: Ensure GitDsc module is installed
+  - type: GitDsc/GitConfigUserName
+    name: GitUserName
+    dependsOn:
+      # yaml-language-server-disable Invalid value, must be a value like
+      - GitDscModule
+    properties:
+      UserName: Ryan Luu
+      ConfigLocation: global
+    metadata:
+      description: Configure Git user name
+  - type: GitDsc/GitConfigUserEmail
+    name: GitUserEmail
+    dependsOn:
+      # yaml-language-server-disable Invalid value, must be a value like
+      - GitDscModule
+    properties:
+      UserEmail: ryan.luu@ryanluu.dev
+      ConfigLocation: global
+    metadata:
+      description: Configure Git user email
   - type: Microsoft.WinGet/Package
     name: InstallGpg4win
     properties:
@@ -62,6 +102,31 @@ resources:
       description: Install Gpg4win
       winget:
         securityContext: elevated
+  - type: Microsoft.DSC.Transitional/RunCommandOnSet
+    name: ConfigureGitSigning
+    dependsOn:
+      # yaml-language-server-disable Invalid value, must be a value like
+      - InstallPowerShell
+      # yaml-language-server-disable Invalid value, must be a value like
+      - GitUserName
+      # yaml-language-server-disable Invalid value, must be a value like
+      - GitUserEmail
+      # yaml-language-server-disable Invalid value, must be a value like
+      - InstallGpg4win
+    properties:
+      executable: pwsh
+      arguments:
+        "0": -NoProfile
+        "1": -NoLogo
+        "2": -Command
+        "3": |
+          git config --global user.signingkey FB2697001FAA04D1
+          git config --global gpg.program "C:/Program Files/GnuPG/bin/gpg.exe"
+          git config --global commit.gpgsign true
+          git config --global tag.gpgSign true
+        treatAsArray: true
+    metadata:
+      description: Configure Git commit signing
   - type: Microsoft.WinGet/Package
     name: InstallGitHubCLI
     properties:
