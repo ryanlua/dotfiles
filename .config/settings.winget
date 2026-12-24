@@ -6,7 +6,7 @@ metadata:
       identifier: dscv3
 resources:
   - type: Microsoft.DSC.Transitional/RunCommandOnSet
-    name: Microsoft.Windows.Settings.Module
+    name: WindowsSettingsModule
     properties:
       executable: C:\Program Files\PowerShell\7\pwsh.exe
       arguments:
@@ -21,7 +21,7 @@ resources:
     metadata:
       description: Ensure Microsoft.Windows.Settings module is installed
   - type: Microsoft.DSC.Transitional/RunCommandOnSet
-    name: Microsoft.Windows.Setting.Accessibility.Module
+    name: WindowsSettingAccessibilityModule
     properties:
       executable: C:\Program Files\PowerShell\7\pwsh.exe
       arguments:
@@ -36,7 +36,7 @@ resources:
     metadata:
       description: Ensure Microsoft.Windows.Setting.Accessibility module is installed
   - type: Microsoft.DSC.Transitional/RunCommandOnSet
-    name: Microsoft.Windows.Developer.Module
+    name: WindowsDeveloperModule
     properties:
       executable: C:\Program Files\PowerShell\7\pwsh.exe
       arguments:
@@ -53,7 +53,8 @@ resources:
   - type: Microsoft.Windows.Settings/WindowsSettings
     name: PersonalizationSettings
     dependsOn:
-      - Microsoft.Windows.Settings.Module
+      # yaml-language-server-disable Invalid value, must be a value like
+      - WindowsSettingsModule
     properties:
       StartFolders:
         - Settings
@@ -63,7 +64,8 @@ resources:
   - type: Microsoft.Windows.Setting.Accessibility/StickyKeys
     name: StickyKeys
     dependsOn:
-      - Microsoft.Windows.Setting.Accessibility.Module
+      # yaml-language-server-disable Invalid value, must be a value like
+      - WindowsSettingAccessibilityModule
     metadata:
       description: Modify sticky keys settings
     properties:
@@ -71,7 +73,8 @@ resources:
   - type: Microsoft.Windows.Developer/Taskbar
     name: Taskbar
     dependsOn:
-      - Microsoft.Windows.Developer.Module
+      # yaml-language-server-disable Invalid value, must be a value like
+      - WindowsDeveloperModule
     properties:
       SearchBoxMode: Hide # [KeepCurrentValue, ShowIconOnly, SearchBox, Hide]
       TaskViewButton: Hide # [KeepCurrentValue, Hide]
@@ -82,7 +85,8 @@ resources:
   - type: Microsoft.Windows.Developer/WindowsExplorer
     name: WindowsExplorer
     dependsOn:
-      - Microsoft.Windows.Developer.Module
+      # yaml-language-server-disable Invalid value, must be a value like
+      - WindowsDeveloperModule
     properties:
       FileExtensions: Show # [KeepCurrentValue, Hide]
       HiddenFiles: Show # [KeepCurrentValue, Hide]
@@ -92,7 +96,8 @@ resources:
   - type: Microsoft.Windows.Developer/ShowSecondsInClock
     name: ShowSecondsInClock
     dependsOn:
-      - Microsoft.Windows.Developer.Module
+      # yaml-language-server-disable Invalid value, must be a value like
+      - WindowsDeveloperModule
     properties:
       Ensure: Present
     metadata:

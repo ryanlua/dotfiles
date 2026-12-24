@@ -56,6 +56,7 @@ resources:
   - type: Microsoft.PowerToys/AppSettings
     name: ConfigurePowerToysModules
     dependsOn:
+      # yaml-language-server-disable Invalid value, must be a value like
       - InstallPowerToys
     properties:
       settings:

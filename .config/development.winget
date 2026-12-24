@@ -6,7 +6,7 @@ metadata:
       identifier: dscv3
 resources:
   - type: Microsoft.DSC.Transitional/RunCommandOnSet
-    name: Microsoft.Windows.Settings.Module
+    name: WindowsSettingsModule
     properties:
       executable: C:\Program Files\PowerShell\7\pwsh.exe
       arguments:
@@ -23,7 +23,8 @@ resources:
   - type: Microsoft.Windows.Settings/WindowsSettings
     name: DeveloperMode
     dependsOn:
-      - Microsoft.Windows.Settings.Module
+      # yaml-language-server-disable Invalid value, must be a value like
+      - WindowsSettingsModule
     properties:
       DeveloperMode: true
     metadata:
