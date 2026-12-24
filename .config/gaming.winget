@@ -13,6 +13,8 @@ resources:
       useLatest: true
     metadata:
       description: Install Epic Games Launcher
+      winget:
+        securityContext: elevated
   # - type: Microsoft.WinGet/Package
   #   name: InstallGooglePlayGames
   #   properties:
@@ -21,6 +23,8 @@ resources:
   #     useLatest: true
   #   metadata:
   #     description: Install Google Play Games
+  #   winget:
+  #     securityContext: elevated
   - type: Microsoft.WinGet/Package
     name: InstallSteam
     properties:
@@ -29,3 +33,5 @@ resources:
       useLatest: true
     metadata:
       description: Install Steam
+      winget:
+        securityContext: elevated
