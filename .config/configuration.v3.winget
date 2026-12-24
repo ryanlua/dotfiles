@@ -53,26 +53,10 @@ resources:
       useLatest: true
     metadata:
       description: Install PowerToys
-  - type: Microsoft.DSC.Transitional/RunCommandOnSet
-    name: PowerToysConfigure.Module
-    properties:
-      executable: C:\Program Files\PowerShell\7\pwsh.exe
-      arguments:
-        "0": -NoProfile
-        "1": -NoLogo
-        "2": -Command
-        "3": >-
-          if (-not (Get-Module -ListAvailable -Name PowerToysConfigure))
-          { Install-PSResource -Name PowerToysConfigure -Prerelease
-          -TrustRepository -AcceptLicense }
-        treatAsArray: true
-    metadata:
-      description: Ensure PowerToysConfigure module is installed
-  - type: PowerToysConfigure
-    name: ConfigurePowerToys
+  - type: Microsoft.PowerToys/AppSettings
+    name: ConfigurePowerToysModules
     dependsOn:
       - InstallPowerToys
-      - PowerToysConfigure.Module
     properties:
       settings:
         enabled:
