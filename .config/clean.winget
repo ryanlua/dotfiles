@@ -37,6 +37,22 @@ resources:
     metadata:
       description: Uninstall Microsoft Clipchamp
   - type: Microsoft.WinGet/Package
+    name: UninstallMicrosoftSolitaireCollection
+    properties:
+      id: MSIX\Microsoft.MicrosoftSolitaireCollection
+      matchOption: startsWithCaseInsensitive
+      _exist: false
+    metadata:
+      description: Uninstall Solitaire & Casual Games
+  - type: Microsoft.WinGet/Package
+    name: UninstallMicrosoftStickyNotes
+    properties:
+      id: MSIX\Microsoft.MicrosoftStickyNotes
+      matchOption: startsWithCaseInsensitive
+      _exist: false
+    metadata:
+      description: Uninstall Microsoft Sticky Notes
+  - type: Microsoft.WinGet/Package
     name: UninstallOutlook
     properties:
       id: Microsoft.Outlook
@@ -59,22 +75,6 @@ resources:
       _exist: false
     metadata:
       description: Uninstall Power Automate
-  - type: Microsoft.WinGet/Package
-    name: UninstallMicrosoftSolitaireCollection
-    properties:
-      id: MSIX\Microsoft.MicrosoftSolitaireCollection
-      matchOption: startsWithCaseInsensitive
-      _exist: false
-    metadata:
-      description: Uninstall Solitaire & Casual Games
-  - type: Microsoft.WinGet/Package
-    name: UninstallMicrosoftStickyNotes
-    properties:
-      id: MSIX\Microsoft.MicrosoftStickyNotes
-      matchOption: startsWithCaseInsensitive
-      _exist: false
-    metadata:
-      description: Uninstall Microsoft Sticky Notes
   - type: Microsoft.WinGet/Package
     name: UninstallTeams
     properties:
