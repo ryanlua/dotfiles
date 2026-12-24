@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=https://aka.ms/dsc/schemas/v3/bundled/config/document.vscode.json
+$schema: https://aka.ms/dsc/schemas/v3/bundled/config/document.json
+metadata:
+  winget:
+    processor:
+      identifier: dscv3
+resources:
+  - type: Microsoft.WinGet/Package
+    name: InstallEpicGamesLauncher
+    properties:
+      id: EpicGames.EpicGamesLauncher
+      source: winget
+      useLatest: true
+    metadata:
+      description: Install Epic Games Launcher
+  - type: Microsoft.WinGet/Package
+    name: InstallGooglePlayGames
+    properties:
+      id: Google.PlayGames
+      source: winget
+      useLatest: true
+    metadata:
+      description: Install Google Play Games
+  - type: Microsoft.WinGet/Package
+    name: InstallSteam
+    properties:
+      id: Valve.Steam
+      source: winget
+      useLatest: true
+    metadata:
+      description: Install Steam
