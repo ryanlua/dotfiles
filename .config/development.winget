@@ -49,6 +49,8 @@ resources:
       useLatest: true
     metadata:
       description: Install Gpg4win
+      winget:
+        securityContext: elevated
   - type: Microsoft.WinGet/Package
     name: InstallGitHubCLI
     properties:
@@ -57,6 +59,8 @@ resources:
       useLatest: true
     metadata:
       description: Install GitHub CLI
+      winget:
+        securityContext: elevated
   # - type: Microsoft.WinGet/Package
   #   name: InstallVisualStudioCode
   #   properties:
