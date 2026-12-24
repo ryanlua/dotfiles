@@ -1,0 +1,109 @@
+# yaml-language-server: $schema=https://aka.ms/dsc/schemas/v3/bundled/config/document.vscode.json
+$schema: https://aka.ms/dsc/schemas/v3/bundled/config/document.json
+metadata:
+  winget:
+    processor:
+      identifier: dscv3
+resources:
+  - type: Microsoft.WinGet/Package
+    name: InstallDiscord
+    properties:
+      id: Discord.Discord
+      source: winget
+      useLatest: true
+    metadata:
+      description: Install Discord
+  - type: Microsoft.WinGet/Package
+    name: InstallFigma
+    properties:
+      id: Figma.Figma
+      source: winget
+      useLatest: true
+    metadata:
+      description: Install Figma
+  - type: Microsoft.WinGet/Package
+    name: InstallSpotify
+    properties:
+      id: Spotify.Spotify
+      source: winget
+      useLatest: true
+    metadata:
+      description: Install Spotify
+  - type: Microsoft.WinGet/Package
+    name: InstallUniGetUI
+    properties:
+      id: Devolutions.UniGetUI
+      source: winget
+      useLatest: true
+    metadata:
+      description: Install UniGetUI
+  - type: Microsoft.WinGet/Package
+    name: InstallPowerToys
+    properties:
+      id: Microsoft.PowerToys
+      source: winget
+      useLatest: true
+    metadata:
+      description: Install PowerToys
+  - type: Microsoft.DSC.Transitional/RunCommandOnSet
+    name: PowerToysConfigure.Module
+    properties:
+      executable: C:\Program Files\PowerShell\7\pwsh.exe
+      arguments:
+        "0": -NoProfile
+        "1": -NoLogo
+        "2": -Command
+        "3": >-
+          if (-not (Get-Module -ListAvailable -Name PowerToysConfigure))
+          { Install-PSResource -Name PowerToysConfigure -Prerelease
+          -TrustRepository -AcceptLicense }
+        treatAsArray: true
+    metadata:
+      description: Ensure PowerToysConfigure module is installed
+  - type: PowerToysConfigure
+    name: ConfigurePowerToys
+    dependsOn:
+      - InstallPowerToys
+      - PowerToysConfigure.Module
+    properties:
+      settings:
+        enabled:
+          AdvancedPaste: true
+          AltWindowCycle: false
+          AlwaysOnTop: true
+          AutoHideCursor: false
+          Awake: false
+          CmdNotFound: false
+          CmdPal: true
+          ColorPicker: false
+          CropAndLock: false
+          CursorWrap: false
+          EnvironmentVariables: false
+          FancyZones: false
+          "File Explorer Preview": false
+          "File Locksmith": true
+          FindMyMouse: false
+          GrabAndMove: false
+          Hosts: false
+          "Image Resizer": false
+          "Keyboard Manager": false
+          LightSwitch: false
+          "Measure Tool": false
+          MouseButtonLock: false
+          MouseHighlighter: false
+          MouseJump: false
+          MousePointerCrosshairs: false
+          MouseWithoutBorders: false
+          NewPlus: false
+          Peek: false
+          PowerDisplay: false
+          PowerRename: false
+          "PowerToys Run": false
+          QuickAccent: false
+          RegistryPreview: false
+          "Shortcut Guide": false
+          TextExtractor: false
+          Workspaces: false
+          ZoomIt: false
+    metadata:
+      description: Configure PowerToys
