@@ -6,6 +6,14 @@ metadata:
       identifier: dscv3
 resources:
   - type: Microsoft.WinGet/Package
+    name: Install1Password
+    properties:
+      id: AgileBits.1Password
+      source: winget
+      useLatest: true
+    metadata:
+      description: Install 1Password
+  - type: Microsoft.WinGet/Package
     name: InstallDiscord
     properties:
       id: Discord.Discord
