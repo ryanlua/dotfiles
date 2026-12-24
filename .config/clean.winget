@@ -99,6 +99,14 @@ resources:
     metadata:
       description: Uninstall Feedback Hub
   - type: Microsoft.WinGet/Package
+    name: UninstallWindowsSoundRecorder
+    properties:
+      id: MSIX\Microsoft.WindowsSoundRecorder
+      matchOption: startsWithCaseInsensitive
+      _exist: false
+    metadata:
+      description: Uninstall Windows Sound Recorder
+  - type: Microsoft.WinGet/Package
     name: UninstallZuneMusic
     properties:
       id: MSIX\Microsoft.ZuneMusic
