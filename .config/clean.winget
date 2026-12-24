@@ -91,6 +91,14 @@ resources:
     metadata:
       description: Uninstall Microsoft To Do
   - type: Microsoft.WinGet/Package
+    name: UninstallWindowsFeedbackHub
+    properties:
+      id: MSIX\Microsoft.WindowsFeedbackHub
+      matchOption: startsWithCaseInsensitive
+      _exist: false
+    metadata:
+      description: Uninstall Feedback Hub
+  - type: Microsoft.WinGet/Package
     name: UninstallZuneMusic
     properties:
       id: MSIX\Microsoft.ZuneMusic
