@@ -65,6 +65,14 @@ resources:
     metadata:
       description: Install Visual Studio Code
   - type: Microsoft.WinGet/Package
+    name: InstallCursor
+    properties:
+      id: Anysphere.Cursor
+      source: winget
+      useLatest: true
+    metadata:
+      description: Install Cursor
+  - type: Microsoft.WinGet/Package
     name: InstallPythonInstallManager
     properties:
       id: Python.PythonInstallManager
