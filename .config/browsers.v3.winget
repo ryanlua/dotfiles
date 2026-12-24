@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=https://aka.ms/dsc/schemas/v3/bundled/config/document.vscode.json
+$schema: https://aka.ms/dsc/schemas/v3/bundled/config/document.json
+metadata:
+  winget:
+    processor:
+      identifier: dscv3
+resources:
+  - type: Microsoft.WinGet/Package
+    name: InstallChrome
+    properties:
+      id: Google.Chrome
+      source: winget
+      useLatest: true
+    metadata:
+      description: Install Chrome
+  - type: Microsoft.WinGet/Package
+    name: InstallFirefox
+    properties:
+      id: Mozilla.Firefox
+      source: winget
+      useLatest: true
+    metadata:
+      description: Install Firefox
+  - type: Microsoft.WinGet/Package
+    name: InstallHelium
+    properties:
+      id: ImputNet.Helium
+      source: winget
+      useLatest: true
+    metadata:
+      description: Install Helium
