@@ -6,6 +6,21 @@ metadata:
       identifier: dscv3
 resources:
   - type: Microsoft.DSC.Transitional/RunCommandOnSet
+    name: Microsoft.Windows.Settings.Module
+    properties:
+      executable: C:\Program Files\PowerShell\7\pwsh.exe
+      arguments:
+        "0": -NoProfile
+        "1": -NoLogo
+        "2": -Command
+        "3": >-
+          if (-not (Get-Module -ListAvailable -Name Microsoft.Windows.Settings))
+          { Install-PSResource -Name Microsoft.Windows.Settings -Prerelease
+          -TrustRepository -AcceptLicense }
+        treatAsArray: true
+    metadata:
+      description: Ensure Microsoft.Windows.Settings module is installed
+  - type: Microsoft.DSC.Transitional/RunCommandOnSet
     name: Microsoft.Windows.Developer.Module
     properties:
       executable: C:\Program Files\PowerShell\7\pwsh.exe
