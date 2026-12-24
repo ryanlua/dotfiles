@@ -67,17 +67,17 @@ resources:
         treatAsArray: true
     metadata:
       description: Ensure Microsoft.Windows.Developer module is installed
-  - type: Microsoft.Windows.Settings/WindowsSettings
-    name: PersonalizationSettings
-    dependsOn:
-      # yaml-language-server-disable Invalid value, must be a value like
-      - WindowsSettingsModule
-    properties:
-      StartFolders:
-        - Settings
-        - Explorer
-    metadata:
-      description: Modify personalization settings
+  # - type: Microsoft.Windows.Settings/WindowsSettings
+  #   name: PersonalizationSettings
+  #   dependsOn:
+  #     # yaml-language-server-disable Invalid value, must be a value like
+  #     - WindowsSettingsModule
+  #   properties:
+  #     StartFolders:
+  #       - Settings
+  #       - Explorer
+  #   metadata:
+  #     description: Modify personalization settings
   # yaml-language-server-disable Invalid type name
   - type: Microsoft.Windows.Setting.Accessibility/StickyKeys
     name: StickyKeys
