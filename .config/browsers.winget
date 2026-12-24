@@ -23,7 +23,6 @@ resources:
       useLatest: true
     metadata:
       description: Install Mozilla Firefox
-
   - type: Microsoft.WinGet/Package
     name: InstallHelium
     properties:
