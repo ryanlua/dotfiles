@@ -12,7 +12,7 @@ resources:
       source: winget
       useLatest: true
     metadata:
-      description: Install Google Chrome       
+      description: Install Google Chrome
       winget:
         securityContext: elevated
   - type: Microsoft.WinGet/Package
@@ -23,6 +23,8 @@ resources:
       useLatest: true
     metadata:
       description: Install Mozilla Firefox
+      winget:
+        securityContext: elevated
   - type: Microsoft.WinGet/Package
     name: InstallHelium
     properties:
