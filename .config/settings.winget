@@ -116,6 +116,7 @@ resources:
     dependsOn:
       # yaml-language-server-disable Invalid value, must be a value like
       - WindowsDeveloperModule
+      # yaml-language-server-disable Invalid value, must be a value like
       - HideDesktopIcons
     properties:
       FileExtensions: Show # [KeepCurrentValue, Hide]
