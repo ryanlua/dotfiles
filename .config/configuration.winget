@@ -10,7 +10,6 @@ resources:
     properties:
       id: AgileBits.1Password
       source: winget
-      useLatest: true
     metadata:
       description: Install 1Password
   - type: Microsoft.WinGet/Package
@@ -18,7 +17,6 @@ resources:
     properties:
       id: Discord.Discord
       source: winget
-      useLatest: true
     metadata:
       description: Install Discord
   - type: Microsoft.WinGet/Package
@@ -26,7 +24,6 @@ resources:
     properties:
       id: Figma.Figma
       source: winget
-      useLatest: true
     metadata:
       description: Install Figma
   - type: Microsoft.WinGet/Package
@@ -34,7 +31,6 @@ resources:
     properties:
       id: ImputNet.Helium
       source: winget
-      useLatest: true
     metadata:
       description: Install Helium
   - type: Microsoft.WinGet/Package
@@ -42,7 +38,6 @@ resources:
     properties:
       id: Spotify.Spotify
       source: winget
-      useLatest: true
     metadata:
       description: Install Spotify
   - type: Microsoft.WinGet/Package
@@ -50,7 +45,6 @@ resources:
     properties:
       id: Devolutions.UniGetUI
       source: winget
-      useLatest: true
     metadata:
       description: Install UniGetUI
   - type: Microsoft.WinGet/Package
@@ -58,7 +52,6 @@ resources:
     properties:
       id: Microsoft.PowerToys
       source: winget
-      useLatest: true
     metadata:
       description: Install PowerToys
   - type: Microsoft.PowerToys/AppSettings

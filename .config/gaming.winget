@@ -10,7 +10,6 @@ resources:
     properties:
       id: ElectronicArts.EADesktop
       source: winget
-      useLatest: true
     metadata:
       description: Install EA app
       winget:
@@ -20,7 +19,6 @@ resources:
     properties:
       id: EpicGames.EpicGamesLauncher
       source: winget
-      useLatest: true
     metadata:
       description: Install Epic Games Launcher
       winget:
@@ -30,7 +28,6 @@ resources:
   #   properties:
   #     id: Google.PlayGames
   #     source: winget
-  #     useLatest: true
   #   metadata:
   #     description: Install Google Play Games
   #   winget:
@@ -40,7 +37,6 @@ resources:
     properties:
       id: Valve.Steam
       source: winget
-      useLatest: true
     metadata:
       description: Install Steam
       winget:

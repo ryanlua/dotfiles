@@ -10,7 +10,6 @@ resources:
     properties:
       id: Microsoft.PowerShell
       source: winget
-      useLatest: true
     metadata:
       description: Install PowerShell
   - type: Microsoft.DSC.Transitional/RunCommandOnSet

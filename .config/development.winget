@@ -10,7 +10,6 @@ resources:
     properties:
       id: Microsoft.PowerShell
       source: winget
-      useLatest: true
     metadata:
       description: Install PowerShell
   - type: Microsoft.DSC.Transitional/RunCommandOnSet
@@ -47,7 +46,6 @@ resources:
     properties:
       id: Git.Git
       source: winget
-      useLatest: true
     metadata:
       description: Install Git
       winget:
@@ -97,7 +95,6 @@ resources:
     properties:
       id: GnuPG.Gpg4win
       source: winget
-      useLatest: true
     metadata:
       description: Install Gpg4win
       winget:
@@ -132,7 +129,6 @@ resources:
     properties:
       id: GitHub.cli
       source: winget
-      useLatest: true
     metadata:
       description: Install GitHub CLI
       winget:
@@ -142,7 +138,6 @@ resources:
   #   properties:
   #     id: Microsoft.VisualStudioCode
   #     source: winget
-  #     useLatest: true
   #   metadata:
   #     description: Install Visual Studio Code
   - type: Microsoft.WinGet/Package
@@ -150,7 +145,6 @@ resources:
     properties:
       id: Anysphere.Cursor
       source: winget
-      useLatest: true
     metadata:
       description: Install Cursor
   - type: Microsoft.WinGet/Package
@@ -158,7 +152,6 @@ resources:
     properties:
       id: Python.PythonInstallManager
       source: winget
-      useLatest: true
     metadata:
       description: Install Python Install Manager
   - type: Microsoft.WinGet/Package
@@ -166,7 +159,6 @@ resources:
     properties:
       id: CoreyButler.NVMforWindows
       source: winget
-      useLatest: true
     metadata:
       description: Install NVM for Windows
       winget:
