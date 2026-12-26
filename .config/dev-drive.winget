@@ -25,24 +25,44 @@ resources:
         "1": -NoLogo
         "2": -Command
         "3": >-
-          if (-not (Get-Module -ListAvailable -Name StorageDsc))
+          if (-not (Get-Module -ListAvailable StorageDsc))
           { Install-PSResource -Name StorageDsc
           -TrustRepository -AcceptLicense }
         treatAsArray: true
     metadata:
       description: Ensure StorageDsc module is installed
-  - type: Microsoft.Windows/WindowsPowerShell
-    name: StorageDscDevDrive
+  - type: Microsoft.DSC.Transitional/PowerShellScript
+    name: SelectDriveLetter
     dependsOn:
       # yaml-language-server-disable Invalid value, must be a value like
       - StorageDscModule
+    properties:
+      setScript: |
+        Import-Module (Join-Path (Import-Module StorageDsc -PassThru).ModuleBase 'Modules\StorageDsc.Common\StorageDsc.Common.psm1')
+        $drive = (Get-Volume | Where-Object {
+          $_.FileSystem -eq 'ReFS' -and $_.DriveLetter -and (Test-DevDriveVolume -VolumeGuidPath $_.UniqueId)
+        } | Select-Object -First 1).DriveLetter
+        $exists = [bool]$drive
+        if (-not $drive) {
+          $drive = ([int][char]'D'..[int][char]'Z' | ForEach-Object { [string][char]$_ }) |
+            Where-Object { -not (Test-Path "${_}:\") } | Select-Object -First 1
+        }
+        @{ drive = [string]$drive; exists = $exists }
+    metadata:
+      description: Select Dev Drive letter
+  - type: Microsoft.Windows/WindowsPowerShell
+    name: StorageDscDevDrive
+    condition: "[not(reference(resourceId('Microsoft.DSC.Transitional/PowerShellScript', 'SelectDriveLetter')).output.exists)]"
+    dependsOn:
+      # yaml-language-server-disable Invalid value, must be a value like
+      - SelectDriveLetter
     properties:
       resources:
         - type: StorageDsc/Disk
           name: DevDrive
           properties:
             DiskId: 0
-            DriveLetter: D
+            DriveLetter: "[reference(resourceId('Microsoft.DSC.Transitional/PowerShellScript', 'SelectDriveLetter')).output.drive]"
             FSFormat: ReFS
             FSLabel: Dev Drive
             DevDrive: true
@@ -52,35 +72,29 @@ resources:
       description: Create Dev Drive
       winget:
         securityContext: elevated
-  - type: Microsoft.DSC.Transitional/RunCommandOnSet
+  - type: Microsoft.DSC.Transitional/PowerShellScript
     name: ConfigureDevDrivePackageCaches
     dependsOn:
       # yaml-language-server-disable Invalid value, must be a value like
-      - InstallPowerShell
-      # yaml-language-server-disable Invalid value, must be a value like
       - StorageDscDevDrive
     properties:
-      executable: pwsh
-      arguments:
-        "0": -NoProfile
-        "1": -NoLogo
-        "2": -Command
-        "3": |
-          $drive = (Get-Volume -FileSystemLabel 'Dev Drive').DriveLetter
-          @{
-            npm_config_cache = "${drive}:\packages\npm"
-            NUGET_PACKAGES = "${drive}:\$env:USERNAME\.nuget\packages"
-            VCPKG_DEFAULT_BINARY_CACHE = "${drive}:\packages\vcpkg"
-            PIP_CACHE_DIR = "${drive}:\packages\pip"
-            CARGO_HOME = "${drive}:\packages\cargo"
-            GRADLE_USER_HOME = "${drive}:\packages\gradle"
-          }.GetEnumerator() | ForEach-Object {
-            New-Item -ItemType Directory -Force -Path $_.Value | Out-Null
-            [Environment]::SetEnvironmentVariable($_.Key, $_.Value, 'User')
-          }
-          $mavenRepo = "${drive}:\packages\maven"
-          New-Item -ItemType Directory -Force -Path $mavenRepo | Out-Null
-          [Environment]::SetEnvironmentVariable('MAVEN_OPTS', "-Dmaven.repo.local=$mavenRepo", 'User')
-        treatAsArray: true
+      input: "[reference(resourceId('Microsoft.DSC.Transitional/PowerShellScript', 'SelectDriveLetter')).output.drive]"
+      setScript: |
+        param([string]$drive)
+
+        $caches = @{
+          npm_config_cache           = "${drive}:\packages\npm"
+          NUGET_PACKAGES             = "${drive}:\$env:USERNAME\.nuget\packages"
+          VCPKG_DEFAULT_BINARY_CACHE = "${drive}:\packages\vcpkg"
+          PIP_CACHE_DIR              = "${drive}:\packages\pip"
+          CARGO_HOME                 = "${drive}:\packages\cargo"
+          GRADLE_USER_HOME           = "${drive}:\packages\gradle"
+          MAVEN_OPTS                 = "${drive}:\packages\maven"
+        }
+        foreach ($cache in $caches.GetEnumerator()) {
+          New-Item -ItemType Directory -Force -Path $cache.Value | Out-Null
+          $value = if ($cache.Key -eq 'MAVEN_OPTS') { "-Dmaven.repo.local=$($cache.Value)" } else { $cache.Value }
+          [Environment]::SetEnvironmentVariable($cache.Key, $value, 'User')
+        }
     metadata:
       description: Configure Dev Drive package caches
