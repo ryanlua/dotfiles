@@ -66,6 +66,7 @@ resources:
         treatAsArray: true
     metadata:
       description: Ensure Microsoft.Windows.Developer module is installed
+  # https://github.com/microsoft/winget-dsc/pull/238
   # - type: Microsoft.Windows.Settings/WindowsSettings
   #   name: PersonalizationSettings
   #   dependsOn:
