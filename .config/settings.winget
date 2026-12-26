@@ -94,11 +94,11 @@ resources:
       # yaml-language-server-disable Invalid value, must be a value like
       - WindowsDeveloperModule
     properties:
-      SearchBoxMode: Hide # [KeepCurrentValue, ShowIconOnly, SearchBox, Hide]
-      TaskViewButton: Hide # [KeepCurrentValue, Hide]
+      SearchBoxMode: Hide
+      TaskViewButton: Hide
       # https://github.com/microsoft/winget-dsc/issues/67
-      # WidgetsButton: Hide # [KeepCurrentValue, Hide]
-      RestartExplorer: true # Use caution when setting `RestartExplorer: true` as this will force explorer to close. Required for `HideLabelsMode`.
+      # WidgetsButton: Hide
+      RestartExplorer: true
     metadata:
       description: Modify taskbar settings
   - type: Microsoft.Windows/Registry
@@ -119,9 +119,9 @@ resources:
       # yaml-language-server-disable Invalid value, must be a value like
       - HideDesktopIcons
     properties:
-      FileExtensions: Show # [KeepCurrentValue, Hide]
-      HiddenFiles: Show # [KeepCurrentValue, Hide]
-      RestartExplorer: true # Use caution when setting `RestartExplorer: true` as this will force explorer to close. Required for all WindowsExplorer settings.
+      FileExtensions: Show
+      HiddenFiles: Show
+      RestartExplorer: true
     metadata:
       description: Modify Windows Explorer settings
   - type: Microsoft.Windows.Developer/ShowSecondsInClock
