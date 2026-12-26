@@ -110,6 +110,8 @@ resources:
       setScript: |
         param([string]$drive)
 
+        New-Item -ItemType Directory -Force -Path "${drive}:\source" | Out-Null
+
         $caches = @{
           npm_config_cache           = "${drive}:\packages\npm"
           NUGET_PACKAGES             = "${drive}:\$env:USERNAME\.nuget\packages"
