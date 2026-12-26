@@ -83,4 +83,4 @@ resources:
           [Environment]::SetEnvironmentVariable('MAVEN_OPTS', "-Dmaven.repo.local=$mavenRepo", 'User')
         treatAsArray: true
     metadata:
-      description: Point package caches at the Dev Drive
+      description: Configure Dev Drive package caches
