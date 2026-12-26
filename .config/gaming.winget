@@ -6,6 +6,16 @@ metadata:
       identifier: dscv3
 resources:
   - type: Microsoft.WinGet/Package
+    name: InstallEADesktop
+    properties:
+      id: ElectronicArts.EADesktop
+      source: winget
+      useLatest: true
+    metadata:
+      description: Install EA app
+      winget:
+        securityContext: elevated
+  - type: Microsoft.WinGet/Package
     name: InstallEpicGamesLauncher
     properties:
       id: EpicGames.EpicGamesLauncher
