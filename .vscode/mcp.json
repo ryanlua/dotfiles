@@ -1,9 +1,13 @@
 {
-  "servers": {
-    "winget-mcp": {
-      "type": "stdio",
-      "command": "WindowsPackageManagerMCPServer.exe"
-    }
-  },
-  "inputs": []
+	"servers": {
+		"winget-mcp": {
+			"type": "stdio",
+			"command": "WindowsPackageManagerMCPServer.exe"
+		},
+		"microsoft-learn": {
+			"url": "https://learn.microsoft.com/api/mcp",
+			"type": "http"
+		}
+	},
+	"inputs": []
 }
