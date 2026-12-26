@@ -42,6 +42,45 @@ resources:
       description: Enable Developer Mode
       winget:
         securityContext: elevated
+  - type: Microsoft.DSC.Transitional/RunCommandOnSet
+    name: StorageDscModule
+    dependsOn:
+      # yaml-language-server-disable Invalid value, must be a value like
+      - InstallPowerShell
+    properties:
+      executable: pwsh
+      arguments:
+        "0": -NoProfile
+        "1": -NoLogo
+        "2": -Command
+        "3": >-
+          if (-not (Get-Module -ListAvailable -Name StorageDsc))
+          { Install-PSResource -Name StorageDsc
+          -TrustRepository -AcceptLicense }
+        treatAsArray: true
+    metadata:
+      description: Ensure StorageDsc module is installed
+  - type: Microsoft.Windows/WindowsPowerShell
+    name: StorageDscDevDrive
+    dependsOn:
+      # yaml-language-server-disable Invalid value, must be a value like
+      - StorageDscModule
+    properties:
+      resources:
+        - type: StorageDsc/Disk
+          name: DevDrive
+          properties:
+            DiskId: 0
+            DriveLetter: D
+            FSFormat: ReFS
+            FSLabel: Dev Drive
+            DevDrive: true
+            AllowDestructive: true
+            Size: 53687091200
+    metadata:
+      description: Create Dev Drive
+      winget:
+        securityContext: elevated
   - type: Microsoft.WinGet/Package
     name: InstallGit
     properties:
