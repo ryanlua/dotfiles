@@ -30,6 +30,14 @@ resources:
     metadata:
       description: Install Figma
   - type: Microsoft.WinGet/Package
+    name: InstallHelium
+    properties:
+      id: ImputNet.Helium
+      source: winget
+      useLatest: true
+    metadata:
+      description: Install Helium
+  - type: Microsoft.WinGet/Package
     name: InstallSpotify
     properties:
       id: Spotify.Spotify
