@@ -145,6 +145,13 @@ resources:
     metadata:
       description: Install Discord
   - type: Microsoft.WinGet/Package
+    name: InstalleMClient
+    properties:
+      id: eMClient.eMClient
+      source: winget
+    metadata:
+      description: Install eM Client
+  - type: Microsoft.WinGet/Package
     name: InstallFigma
     properties:
       id: Figma.Figma
